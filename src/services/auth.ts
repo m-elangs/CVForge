@@ -2,7 +2,7 @@ import { supabase } from '@/lib/supabase'
 import { toAppError } from '@/lib/errors'
 import type { RegisterInput } from '@/lib/validations/auth'
 
-const origin = () => window.location.origin
+const origin = () => `${window.location.origin}${import.meta.env.BASE_URL.replace(/\/$/, '')}`
 
 export async function signUp(input: Pick<RegisterInput, 'email' | 'password' | 'fullName'>): Promise<{ needsVerification: boolean }> {
   const { data, error } = await supabase.auth.signUp({

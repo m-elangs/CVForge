@@ -28,7 +28,7 @@ export class ErrorBoundary extends Component<Props, State> {
         <p className="text-sm text-muted-foreground">An unexpected error occurred. Your saved data is safe.</p>
         <div className="flex gap-2">
           <Button onClick={() => this.setState({ error: null })}>Try again</Button>
-          <Button variant="outline" onClick={() => window.location.assign('/dashboard')}>Go to dashboard</Button>
+          <Button variant="outline" onClick={() => window.location.assign(`${import.meta.env.BASE_URL}dashboard`)}>Go to dashboard</Button>
         </div>
       </div>
     )

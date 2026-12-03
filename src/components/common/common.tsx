@@ -93,7 +93,7 @@ export function ConfirmDialog({
 export function Logo({ className, compact }: { className?: string; compact?: boolean }) {
   return (
     <span className={cn('inline-flex items-center gap-2 font-semibold tracking-tight', className)}>
-      <img src="/favicon.svg" alt="" width={28} height={28} className="h-7 w-7" />
+      <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={28} height={28} className="h-7 w-7" />
       {!compact && <span className="text-lg">CVForge</span>}
     </span>
   )
